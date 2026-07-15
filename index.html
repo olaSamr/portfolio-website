@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ola Amr | Engineer, Builder, Researcher</title>
+  <meta name="description" content="Ola Amr - Caltech ECE, AWS engineer, neuroscience researcher, game developer. Building things that matter.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- page load overlay -->
+  <div class="loader" id="loader">
+    <div class="loader-pixel-grid">
+      <div class="loader-pixel"></div>
+      <div class="loader-pixel"></div>
+      <div class="loader-pixel"></div>
+      <div class="loader-pixel"></div>
+      <div class="loader-pixel"></div>
+      <div class="loader-pixel"></div>
+      <div class="loader-pixel"></div>
+      <div class="loader-pixel"></div>
+      <div class="loader-pixel"></div>
+    </div>
+    <p class="loader-text">loading pixels...</p>
+  </div>
+
+  <!-- scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- background canvas for particles -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- navigation -->
+  <nav class="nav" id="nav">
+    <a href="#hero" class="nav-logo" aria-label="Back to top">
+      <span class="logo-bracket">{</span>OA<span class="logo-bracket">}</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about" data-nav>about</a>
+      <a href="#experience" data-nav>experience</a>
+      <a href="#projects" data-nav>projects</a>
+      <a href="#achievements" data-nav>awards</a>
+      <a href="#contact" data-nav>contact</a>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <span class="toggle-icon" id="toggleIcon">&#9789;</span>
+    </button>
+    <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- mobile nav overlay -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" data-mobile-nav>about</a>
+    <a href="#experience" data-mobile-nav>experience</a>
+    <a href="#projects" data-mobile-nav>projects</a>
+    <a href="#achievements" data-mobile-nav>awards</a>
+    <a href="#contact" data-mobile-nav>contact</a>
+  </div>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="hero" class="hero">
+    <div class="hero-bg-grid" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <h1 class="hero-name">
+          <span class="name-line">Ola Amr</span>
+        </h1>
+        <p class="hero-role">Electrical & Computer Engineering @ Caltech</p>
+        <p class="hero-intro">I build software, design hardware, and make creative projects on the side. Currently interning at AWS and doing brain-computer interface research.</p>
+
+        <!-- terminal typing effect -->
+        <div class="terminal">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">ola@caltech ~</span>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-line" id="terminalOutput"></div>
+            <div class="terminal-cursor"></div>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">see my work</a>
+          <a href="#contact" class="btn btn-ghost">get in touch</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <!-- animated pixel scene: desk setup -->
+        <div class="pixel-scene">
+          <div class="scene-monitor">
+            <div class="monitor-screen">
+              <div class="screen-line"></div>
+              <div class="screen-line"></div>
+              <div class="screen-line"></div>
+              <div class="screen-line short"></div>
+            </div>
+            <div class="monitor-stand"></div>
+          </div>
+          <div class="scene-desk"></div>
+          <div class="scene-plant">
+            <div class="plant-pot"></div>
+            <div class="plant-stem"></div>
+            <div class="plant-leaf left"></div>
+            <div class="plant-leaf right"></div>
+          </div>
+          <div class="scene-mug">
+            <div class="mug-steam"></div>
+          </div>
+          <div class="scene-cat">
+            <div class="cat-body"></div>
+            <div class="cat-head"></div>
+            <div class="cat-ear left"></div>
+            <div class="cat-ear right"></div>
+            <div class="cat-tail"></div>
+          </div>
+        </div>
+        <!-- floating skill icons - heart shape around the desk -->
+        <div class="floating-icons">
+          <!-- top of heart (two bumps) -->
+          <span class="float-icon" style="--delay: 0s; --x: 25%; --y: 5%;">Python</span>
+          <span class="float-icon" style="--delay: 0.3s; --x: 12%; --y: 12%;">Go</span>
+          <span class="float-icon" style="--delay: 0.6s; --x: 38%; --y: 10%;">Java</span>
+          <span class="float-icon" style="--delay: 0.9s; --x: 62%; --y: 10%;">AWS</span>
+          <span class="float-icon" style="--delay: 1.2s; --x: 75%; --y: 5%;">C</span>
+          <span class="float-icon" style="--delay: 1.5s; --x: 88%; --y: 12%;">ML</span>
+          <!-- upper sides curving out -->
+          <span class="float-icon" style="--delay: 1.8s; --x: 2%; --y: 28%;">Assembly</span>
+          <span class="float-icon" style="--delay: 2.1s; --x: 95%; --y: 28%;">Docker</span>
+          <!-- mid sides curving in -->
+          <span class="float-icon" style="--delay: 2.4s; --x: 5%; --y: 48%;">TensorFlow</span>
+          <span class="float-icon" style="--delay: 2.7s; --x: 92%; --y: 48%;">Linux</span>
+          <!-- lower sides narrowing -->
+          <span class="float-icon" style="--delay: 3.0s; --x: 12%; --y: 65%;">Git</span>
+          <span class="float-icon" style="--delay: 3.3s; --x: 85%; --y: 65%;">KiCad</span>
+          <!-- converging to bottom point -->
+          <span class="float-icon" style="--delay: 3.6s; --x: 22%; --y: 78%;">JS</span>
+          <span class="float-icon" style="--delay: 3.9s; --x: 75%; --y: 78%;">PyTorch</span>
+          <span class="float-icon" style="--delay: 4.2s; --x: 35%; --y: 88%;">MATLAB</span>
+          <span class="float-icon" style="--delay: 4.5s; --x: 62%; --y: 88%;">HTML/CSS</span>
+          <!-- bottom tip -->
+          <span class="float-icon" style="--delay: 4.8s; --x: 48%; --y: 96%;">SQL</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section id="about" class="section about">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-decoration">//</span> about me
+      </h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm a rising junior at Caltech from Richmond, VA. I've been building things since middle school - started with FIRST Robotics in high school, got into NASA programs, and eventually landed at Caltech through QuestBridge.</p>
+          <p>These days I split my time between coursework, research, and side projects. I've done everything from low-level hardware to cloud infrastructure to ML research, and I like jumping between all of it. If it involves making something new, I'm probably interested.</p>
+          <p>In my spare time I'm usually working on some creative coding project, playing around with game dev, or building something just to see if I can.</p>
+        </div>
+        <div class="about-sidebar">
+          <div class="sidebar-card">
+            <h3 class="sidebar-title">languages</h3>
+            <div class="sidebar-tags">
+              <span>Python</span><span>Java</span><span>C</span><span>Golang</span><span>JavaScript</span><span>Assembly</span><span>ABEL HDL</span><span>HTML/CSS</span><span>MATLAB</span><span>SQL</span>
+            </div>
+          </div>
+          <div class="sidebar-card">
+            <h3 class="sidebar-title">tools & platforms</h3>
+            <div class="sidebar-tags">
+              <span>AWS</span><span>Linux/Unix</span><span>Git</span><span>TensorFlow</span><span>PyTorch</span><span>KiCad</span><span>iSPLEVER</span><span>VS Code</span><span>Cloud Computing</span><span>Docker</span><span>CNC Machines</span>
+            </div>
+          </div>
+          <div class="sidebar-card">
+            <h3 class="sidebar-title">interests</h3>
+            <div class="sidebar-tags">
+              <span>Software Development</span><span>Robotics</span><span>Game Dev</span><span>ML/AI</span><span>Hardware Design</span><span>Creative Coding</span><span>PCB Prototyping</span><span>Embedded Systems</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- pixel wave divider -->
+  <div class="section-divider divider-1" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+      <path class="divider-path" d="M0,40 L0,20 L30,20 L30,10 L60,10 L60,20 L90,20 L90,0 L120,0 L120,20 L150,20 L150,10 L180,10 L180,20 L210,20 L210,30 L240,30 L240,10 L270,10 L270,20 L300,20 L300,0 L330,0 L330,20 L360,20 L360,10 L390,10 L390,20 L420,20 L420,30 L450,30 L450,10 L480,10 L480,20 L510,20 L510,0 L540,0 L540,20 L570,20 L570,10 L600,10 L600,20 L630,20 L630,30 L660,30 L660,10 L690,10 L690,20 L720,20 L720,0 L750,0 L750,20 L780,20 L780,10 L810,10 L810,20 L840,20 L840,30 L870,30 L870,10 L900,10 L900,20 L930,20 L930,0 L960,0 L960,20 L990,20 L990,10 L1020,10 L1020,20 L1050,20 L1050,30 L1080,30 L1080,10 L1110,10 L1110,20 L1140,20 L1140,0 L1170,0 L1170,20 L1200,20 L1200,40 Z"/>
+    </svg>
+  </div>
+
+
+  <!-- divider -->
+  <div class="section-divider divider-2" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+      <path class="divider-path" d="M0,0 L0,20 L30,20 L30,30 L60,30 L60,20 L90,20 L90,40 L120,40 L120,20 L150,20 L150,30 L180,30 L180,20 L210,20 L210,10 L240,10 L240,30 L270,30 L270,20 L300,20 L300,40 L330,40 L330,20 L360,20 L360,30 L390,30 L390,20 L420,20 L420,10 L450,10 L450,30 L480,30 L480,20 L510,20 L510,40 L540,40 L540,20 L570,20 L570,30 L600,30 L600,20 L630,20 L630,10 L660,10 L660,30 L690,30 L690,20 L720,20 L720,40 L750,40 L750,20 L780,20 L780,30 L810,30 L810,20 L840,20 L840,10 L870,10 L870,30 L900,30 L900,20 L930,20 L930,40 L960,40 L960,20 L990,20 L990,30 L1020,30 L1020,20 L1050,20 L1050,10 L1080,10 L1080,30 L1110,30 L1110,20 L1140,20 L1140,40 L1170,40 L1170,20 L1200,20 L1200,0 Z"/>
+    </svg>
+  </div>
+
+  <!-- ==================== EXPERIENCE TIMELINE ==================== -->
+  <section id="experience" class="section experience">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-decoration">//</span> experience
+      </h2>
+
+      <div class="timeline">
+        <div class="timeline-line"></div>
+
+        <!-- AWS Inspector -->
+        <div class="timeline-item" data-delay="0">
+          <div class="timeline-node pink"></div>
+          <div class="timeline-connector"></div>
+          <div class="timeline-card">
+            <div class="timeline-date">Jun 2026 - Present</div>
+            <h3 class="timeline-role">SDE Intern</h3>
+            <span class="timeline-company">Amazon Web Services - Amazon Inspector</span>
+            <p class="timeline-desc">Came back on a return offer from my first internship. Working on automated cloud vulnerability scanning and security monitoring for AWS customers. The team builds tools that detect and flag security issues across EC2, Lambda, and container workloads.</p>
+            <div class="timeline-tech">
+              <span>Go</span><span>AWS</span><span>Security</span><span>Distributed Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caltech CS 0 TA -->
+        <div class="timeline-item" data-delay="80">
+          <div class="timeline-node lavender"></div>
+          <div class="timeline-connector"></div>
+          <div class="timeline-card">
+            <div class="timeline-date">Jun 2026 - Present</div>
+            <h3 class="timeline-role">Teaching Assistant, CS 0</h3>
+            <span class="timeline-company">California Institute of Technology</span>
+            <p class="timeline-desc">Virtual summer TA for Caltech's introductory CS course. I help students with programming concepts, debugging, and coursework. Run office hours, grade assignments, and give feedback on code quality and style.</p>
+            <div class="timeline-tech">
+              <span>Python</span><span>Teaching</span><span>Curriculum Design</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shimojo Lab -->
+        <div class="timeline-item" data-delay="160">
+          <div class="timeline-node mint"></div>
+          <div class="timeline-connector"></div>
+          <div class="timeline-card">
+            <div class="timeline-date">Mar 2026 - Present</div>
+            <h3 class="timeline-role">Research Assistant</h3>
+            <span class="timeline-company">Shimojo Psychophysics Lab, Caltech</span>
+            <p class="timeline-desc">Contributing to an EEGNet-based deep learning model for motor imagery EEG classification using the TU Berlin BCI-under-distraction dataset. I modified the model architecture to integrate graph neural networks so it can better model the spatial relationships between EEG electrodes on the scalp.</p>
+            <div class="timeline-tech">
+              <span>Python</span><span>PyTorch</span><span>GNNs</span><span>EEG</span><span>Signal Processing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AWS CloudWatch -->
+        <div class="timeline-item" data-delay="240">
+          <div class="timeline-node sky"></div>
+          <div class="timeline-connector"></div>
+          <div class="timeline-card">
+            <div class="timeline-date">Jun 2025 - Sept 2025</div>
+            <h3 class="timeline-role">SDE Intern</h3>
+            <span class="timeline-company">Amazon Web Services - CloudWatch Agent</span>
+            <p class="timeline-desc">Delivered 3 projects in Golang for the AWS CloudWatch Agent, integrated with existing monitoring infrastructure. Created a new shared memory telemetry metric that was released to production and is now publicly available to all AWS customers. Built journald log collection from the ground up - an SDE picked up my project and it's on track for release. Received a return offer to join the Amazon Inspector team.</p>
+            <div class="timeline-tech">
+              <span>Go</span><span>AWS</span><span>CloudWatch</span><span>Telemetry</span><span>Linux</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caltech Summer Research -->
+        <div class="timeline-item" data-delay="320">
+          <div class="timeline-node peach"></div>
+          <div class="timeline-connector"></div>
+          <div class="timeline-card">
+            <div class="timeline-date">Jul 2024 - Sept 2024</div>
+            <h3 class="timeline-role">Summer Researcher</h3>
+            <span class="timeline-company">Caltech - LIGO Project</span>
+            <p class="timeline-desc">Designed and tested piezoelectric control systems to optimize the Output Mode Cleaner (OMC) for gravitational wave detection. Analyzed experimental data to reduce optical noise and improve signal clarity. Validated system performance through iterative testing and adjustment.</p>
+            <div class="timeline-tech">
+              <span>MATLAB</span><span>Piezoelectrics</span><span>Optics</span><span>Control Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- NASA VASTS -->
+        <div class="timeline-item" data-delay="400">
+          <div class="timeline-node lilac"></div>
+          <div class="timeline-connector"></div>
+          <div class="timeline-card">
+            <div class="timeline-date">Oct 2023 - Aug 2024</div>
+            <h3 class="timeline-role">Engineering Graphic Designer</h3>
+            <span class="timeline-company">NASA VASTS Program</span>
+            <p class="timeline-desc">Created technical graphics and CAD drawings for Mars human and rover mission proposals. Conducted radiation analysis and system design reviews for spacecraft shielding. Drafted detailed technical reports and presented findings to NASA engineers at Langley Research Center.</p>
+            <div class="timeline-tech">
+              <span>CAD</span><span>Technical Graphics</span><span>Radiation Analysis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- NASA VESSS -->
+        <div class="timeline-item" data-delay="480">
+          <div class="timeline-node gold"></div>
+          <div class="timeline-connector"></div>
+          <div class="timeline-card">
+            <div class="timeline-date">Nov 2022 - Jul 2023</div>
+            <h3 class="timeline-role">Research Participant / Budget Analyst</h3>
+            <span class="timeline-company">NASA VESSS Program</span>
+            <p class="timeline-desc">Studied global impacts of climate change through direct interaction with NASA scientists, technologists, and engineers. Collaborated on a 1-week NASA cryosphere mission design at Langley Research Center where I served as Budget Analyst for the satellite concept.</p>
+            <div class="timeline-tech">
+              <span>Earth Science</span><span>Budget Analysis</span><span>Mission Design</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FIRST Robotics -->
+        <div class="timeline-item" data-delay="560">
+          <div class="timeline-node coral"></div>
+          <div class="timeline-connector"></div>
+          <div class="timeline-card">
+            <div class="timeline-date">Sept 2020 - Jun 2024</div>
+            <h3 class="timeline-role">Programmer / Mechanical Builder / Subteam Captain</h3>
+            <span class="timeline-company">FIRST Robotics Team 1690</span>
+            <p class="timeline-desc">Developed autonomous and manual control logic in Java for the team's competition robot - real-time event handling and motion patterns. Built chassis components using drills, CNC machines, and other shop tools. Captained a subteam and competed in regionals across four build seasons.</p>
+            <div class="timeline-tech">
+              <span>Java</span><span>CNC</span><span>Robotics</span><span>Mechanical Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- divider -->
+  <div class="section-divider divider-3" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+      <path class="divider-path" d="M0,40 L0,20 L30,20 L30,10 L60,10 L60,20 L90,20 L90,0 L120,0 L120,20 L150,20 L150,10 L180,10 L180,20 L210,20 L210,30 L240,30 L240,10 L270,10 L270,20 L300,20 L300,0 L330,0 L330,20 L360,20 L360,10 L390,10 L390,20 L420,20 L420,30 L450,30 L450,10 L480,10 L480,20 L510,20 L510,0 L540,0 L540,20 L570,20 L570,10 L600,10 L600,20 L630,20 L630,30 L660,30 L660,10 L690,10 L690,20 L720,20 L720,0 L750,0 L750,20 L780,20 L780,10 L810,10 L810,20 L840,20 L840,30 L870,30 L870,10 L900,10 L900,20 L930,20 L930,0 L960,0 L960,20 L990,20 L990,10 L1020,10 L1020,20 L1050,20 L1050,30 L1080,30 L1080,10 L1110,10 L1110,20 L1140,20 L1140,0 L1170,0 L1170,20 L1200,20 L1200,40 Z"/>
+    </svg>
+  </div>
+
+  <!-- ==================== PROJECTS ==================== -->
+  <section id="projects" class="section projects">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-decoration">//</span> projects
+      </h2>
+      <p class="section-subtitle">A few things I've built recently.</p>
+
+      <!-- project filter tabs -->
+      <div class="project-filters">
+        <button class="filter-btn active" data-filter="all">all</button>
+        <button class="filter-btn" data-filter="ai-ml">AI/ML</button>
+        <button class="filter-btn" data-filter="creative">creative</button>
+        <button class="filter-btn" data-filter="tools">tools</button>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Bank Pricing AI -->
+        <div class="project-card featured" data-category="ai-ml">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3 class="project-name">Bank Pricing AI</h3>
+            <p class="project-desc">RL agents that learn to set loan, deposit, and fee prices by competing against each other in a simulated market. Built for the PRIMIS STEM Challenge, won 1st place.</p>
+            <div class="project-tech">
+              <span>Python</span><span>RL</span><span>Market Simulation</span><span>Multi-Agent</span>
+            </div>
+            <a href="https://github.com/olaSamr" class="project-link" target="_blank" rel="noopener">
+              <span>View on GitHub</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- The Last Commit -->
+        <div class="project-card featured" data-category="creative">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3 class="project-name">The Last Commit</h3>
+            <p class="project-desc">A pixel RPG where you're a dev stuck inside your own codebase. Fight bugs, talk to NPCs, complete quests, beat bosses. Full game with save states and multiple areas.</p>
+            <div class="project-tech">
+              <span>JavaScript</span><span>Canvas</span><span>Game Engine</span><span>Pixel Art</span>
+            </div>
+            <a href="https://github.com/olaSamr" class="project-link" target="_blank" rel="noopener">
+              <span>View on GitHub</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Letter Garden -->
+        <div class="project-card" data-category="creative">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3 class="project-name">Letter Garden</h3>
+            <p class="project-desc">You explore a little island, find seeds, and plant flowers by writing notes. They actually grow over real time. Fireflies come out at night. It's a journal disguised as a garden.</p>
+            <div class="project-tech">
+              <span>JavaScript</span><span>Canvas</span><span>Real-time Growth</span>
+            </div>
+            <a href="https://github.com/olaSamr" class="project-link" target="_blank" rel="noopener">
+              <span>View on GitHub</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Fortune Teller -->
+        <div class="project-card" data-category="ai-ml">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3 class="project-name">Fortune Teller</h3>
+            <p class="project-desc">You walk down a rainy alley and push through a beaded curtain into a fortune teller's tent. She reads your future with an LLM, and gets angry if you're rude.</p>
+            <div class="project-tech">
+              <span>Python</span><span>LLM</span><span>WebGL</span><span>Audio</span>
+            </div>
+            <a href="https://github.com/olaSamr" class="project-link" target="_blank" rel="noopener">
+              <span>View on GitHub</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mood Music Generator -->
+        <div class="project-card" data-category="ai-ml">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3 class="project-name">Mood Music Generator</h3>
+            <p class="project-desc">Your webcam watches your face and figures out your mood, then generates ambient music to match. Happy gets major keys, sad gets minor, angry gets dissonant.</p>
+            <div class="project-tech">
+              <span>Python</span><span>Computer Vision</span><span>Audio Synthesis</span>
+            </div>
+            <a href="https://github.com/olaSamr" class="project-link" target="_blank" rel="noopener">
+              <span>View on GitHub</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Gesture Control -->
+        <div class="project-card" data-category="ai-ml">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3 class="project-name">Gesture Control</h3>
+            <p class="project-desc">Turn on your webcam and make music with your hands. Open palm controls volume, pinch sweeps a filter, spread fingers adds reverb. No hardware needed.</p>
+            <div class="project-tech">
+              <span>Python</span><span>MediaPipe</span><span>MIDI</span><span>Real-time</span>
+            </div>
+            <a href="https://github.com/olaSamr" class="project-link" target="_blank" rel="noopener">
+              <span>View on GitHub</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Photo Location Guesser -->
+        <div class="project-card" data-category="ai-ml">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3 class="project-name">Photo Location Guesser</h3>
+            <p class="project-desc">Drop in any photo and it guesses where it was taken based on visual cues. Uses CLIP to match against location descriptions, then shows you on a map.</p>
+            <div class="project-tech">
+              <span>Python</span><span>CLIP</span><span>Maps API</span><span>Zero-shot</span>
+            </div>
+            <a href="https://github.com/olaSamr" class="project-link" target="_blank" rel="noopener">
+              <span>View on GitHub</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Object Aging Simulator -->
+        <div class="project-card" data-category="ai-ml">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3 class="project-name">Object Aging Simulator</h3>
+            <p class="project-desc">Upload a photo of anything and drag a slider to see what it looks like after 5, 10, 20 years. Applies realistic rust, cracks, fading, and decay based on the material.</p>
+            <div class="project-tech">
+              <span>Python</span><span>Generative AI</span><span>Image Processing</span>
+            </div>
+            <a href="https://github.com/olaSamr" class="project-link" target="_blank" rel="noopener">
+              <span>View on GitHub</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Doc Q&A -->
+        <div class="project-card" data-category="tools">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3 class="project-name">Doc Q&A</h3>
+            <p class="project-desc">Upload your PDFs or notes, then ask questions about them in a chat. It finds the relevant parts and gives you answers with citations back to the source.</p>
+            <div class="project-tech">
+              <span>Python</span><span>RAG</span><span>Embeddings</span><span>LLM</span>
+            </div>
+            <a href="https://github.com/olaSamr" class="project-link" target="_blank" rel="noopener">
+              <span>View on GitHub</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Data Pipeline -->
+        <div class="project-card" data-category="tools">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3 class="project-name">Data Pipeline</h3>
+            <p class="project-desc">Throw messy data at it (CSVs, PDFs, APIs, Excel) and it cleans everything up, merges it together, and spits out a nice HTML report with charts.</p>
+            <div class="project-tech">
+              <span>Python</span><span>Pandas</span><span>ETL</span><span>Visualization</span>
+            </div>
+            <a href="https://github.com/olaSamr" class="project-link" target="_blank" rel="noopener">
+              <span>View on GitHub</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Roast My Code -->
+        <div class="project-card" data-category="tools">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3 class="project-name">Roast My Code</h3>
+            <p class="project-desc">Paste your code, pick a roast personality (Gordon Ramsay, Disappointed Dad, Sarcastic Senior Dev), and get absolutely roasted. Then it gives you real fixes.</p>
+            <div class="project-tech">
+              <span>JavaScript</span><span>LLM</span><span>Code Analysis</span>
+            </div>
+            <a href="https://github.com/olaSamr" class="project-link" target="_blank" rel="noopener">
+              <span>View on GitHub</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Argument Settler -->
+        <div class="project-card" data-category="tools">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3 class="project-name">Argument Settler</h3>
+            <p class="project-desc">You and a friend each type your side of an argument. An AI judge slams a gavel and picks a winner. Has a full courtroom UI with sound effects.</p>
+            <div class="project-tech">
+              <span>JavaScript</span><span>LLM</span><span>UI/UX</span><span>WebSocket</span>
+            </div>
+            <a href="https://github.com/olaSamr" class="project-link" target="_blank" rel="noopener">
+              <span>View on GitHub</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- divider -->
+  <div class="section-divider divider-4" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+      <path class="divider-path" d="M0,0 L0,20 L30,20 L30,30 L60,30 L60,20 L90,20 L90,40 L120,40 L120,20 L150,20 L150,30 L180,30 L180,20 L210,20 L210,10 L240,10 L240,30 L270,30 L270,20 L300,20 L300,40 L330,40 L330,20 L360,20 L360,30 L390,30 L390,20 L420,20 L420,10 L450,10 L450,30 L480,30 L480,20 L510,20 L510,40 L540,40 L540,20 L570,20 L570,30 L600,30 L600,20 L630,20 L630,10 L660,10 L660,30 L690,30 L690,20 L720,20 L720,40 L750,40 L750,20 L780,20 L780,30 L810,30 L810,20 L840,20 L840,10 L870,10 L870,30 L900,30 L900,20 L930,20 L930,40 L960,40 L960,20 L990,20 L990,30 L1020,30 L1020,20 L1050,20 L1050,10 L1080,10 L1080,30 L1110,30 L1110,20 L1140,20 L1140,40 L1170,40 L1170,20 L1200,20 L1200,0 Z"/>
+    </svg>
+  </div>
+
+  <!-- ==================== ACHIEVEMENTS ==================== -->
+  <section id="achievements" class="section achievements">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-decoration">//</span> awards & achievements
+      </h2>
+
+      <div class="achievements-grid">
+        <div class="achievement-card gold" data-delay="0">
+          <div class="achievement-icon">&#9733;</div>
+          <h3 class="achievement-name">QuestBridge Match Scholar</h3>
+          <p class="achievement-detail">Selected as 1 of 25 matched scholars to Caltech out of over 20,000 applicants nationwide. Full four-year scholarship covering tuition, room, and board.</p>
+        </div>
+
+        <div class="achievement-card blue" data-delay="100">
+          <div class="achievement-icon">&#9733;</div>
+          <h3 class="achievement-name">Amazon Future Engineer Scholarship</h3>
+          <p class="achievement-detail">$40,000 scholarship from Amazon for leadership in computer science. Includes a paid internship at Amazon.</p>
+        </div>
+
+        <div class="achievement-card green" data-delay="200">
+          <div class="achievement-icon">&#9733;</div>
+          <h3 class="achievement-name">1st Place - PRIMIS STEM Challenge</h3>
+          <p class="achievement-detail">Won $500/person building an AI-driven bank pricing optimization system. Became an advisor for future competition iterations.</p>
+        </div>
+
+        <div class="achievement-card teal" data-delay="300">
+          <div class="achievement-icon">&#9733;</div>
+          <h3 class="achievement-name">Shared Memory Metric Shipped to AWS Production</h3>
+          <p class="achievement-detail">Built a shared memory telemetry metric for the CloudWatch Agent, now publicly available to all AWS customers. <a href="https://aws.amazon.com/about-aws/whats-new/2025/11/amazon-cloudwatch-agent-shared-memory-metrics/" target="_blank" rel="noopener" class="achievement-link">Read the announcement</a></p>
+        </div>
+
+        <div class="achievement-card purple" data-delay="400">
+          <div class="achievement-icon">&#9733;</div>
+          <h3 class="achievement-name">Journald Log Collection</h3>
+          <p class="achievement-detail">Built journald log collection for the CloudWatch Agent from the ground up. Project was adopted by a full-time SDE and released to production.</p>
+        </div>
+
+        <div class="achievement-card pink" data-delay="500">
+          <div class="achievement-icon">&#9733;</div>
+          <h3 class="achievement-name">8-bit Harvard Architecture CPU</h3>
+          <p class="achievement-detail">Designed a complete CPU in ABEL HDL with custom ALU, Control Unit, Data Access Unit, and Memory Access Unit. Built from logic gates up.</p>
+        </div>
+
+        <div class="achievement-card coral" data-delay="600">
+          <div class="achievement-icon">&#9733;</div>
+          <h3 class="achievement-name">Pinball Machine in Assembly</h3>
+          <p class="achievement-detail">Wrote all control logic in Assembly on a custom PCB: switches, LEDs, sound, scoring, game state. Physical machine built by hand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- divider -->
+  <div class="section-divider divider-5" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+      <path class="divider-path" d="M0,40 L0,20 L30,20 L30,10 L60,10 L60,20 L90,20 L90,0 L120,0 L120,20 L150,20 L150,10 L180,10 L180,20 L210,20 L210,30 L240,30 L240,10 L270,10 L270,20 L300,20 L300,0 L330,0 L330,20 L360,20 L360,10 L390,10 L390,20 L420,20 L420,30 L450,30 L450,10 L480,10 L480,20 L510,20 L510,0 L540,0 L540,20 L570,20 L570,10 L600,10 L600,20 L630,20 L630,30 L660,30 L660,10 L690,10 L690,20 L720,20 L720,0 L750,0 L750,20 L780,20 L780,10 L810,10 L810,20 L840,20 L840,30 L870,30 L870,10 L900,10 L900,20 L930,20 L930,0 L960,0 L960,20 L990,20 L990,10 L1020,10 L1020,20 L1050,20 L1050,30 L1080,30 L1080,10 L1110,10 L1110,20 L1140,20 L1140,0 L1170,0 L1170,20 L1200,20 L1200,40 Z"/>
+    </svg>
+  </div>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section id="contact" class="section contact">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-decoration">//</span> let's connect
+      </h2>
+      <p class="contact-lead">I'm always looking for fun new ideas and projects to work on. If you have something cool in mind or just want to chat, reach out.</p>
+
+      <div class="contact-grid">
+        <a href="mailto:oamr@caltech.edu" class="contact-card">
+          <div class="contact-card-icon">&#x2709;</div>
+          <span class="contact-card-label">Email</span>
+          <span class="contact-card-value">oamr@caltech.edu</span>
+        </a>
+        <a href="https://www.linkedin.com/in/ola-amr-74a00028a/" class="contact-card" target="_blank" rel="noopener">
+          <div class="contact-card-icon">in</div>
+          <span class="contact-card-label">LinkedIn</span>
+          <span class="contact-card-value">ola-amr</span>
+        </a>
+        <a href="https://github.com/olaSamr" class="contact-card" target="_blank" rel="noopener">
+          <div class="contact-card-icon">&lt;/&gt;</div>
+          <span class="contact-card-label">GitHub</span>
+          <span class="contact-card-value">@olaamr</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="footer-text">built with pixels and persistence</p>
+      <p class="footer-sub">designed and coded by ola amr, 2025</p>
+    </div>
+  </footer>
+
+  <!-- GSAP for scroll animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
